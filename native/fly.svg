@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="slate" x2="0.9" y2="1"><stop stop-color="#20344e"/><stop offset="1" stop-color="#0b101e"/></linearGradient>
+    <linearGradient id="wing" x2="0.5" y2="1"><stop stop-color="#ddf8ff"/><stop offset="1" stop-color="#6ac6d5"/></linearGradient>
+    <path id="lobe" d="M56 59C47 46 27 42 23 58c-4 14 9 29 22 17l11-12Z"/>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#slate)"/>
+  <path d="M22 40V24h16m52 0h16v16m0 48v16H90m-52 0H22V88" stroke="#88a5ee" stroke-width="3" fill="none"/>
+  <g fill="url(#wing)"><use xlink:href="#lobe"/><use xlink:href="#lobe" transform="translate(128 0) scale(-1 1)"/></g>
+  <ellipse cx="64" cy="74" rx="8" ry="20" fill="#b9a2ff"/>
+  <circle cx="64" cy="45" r="10" fill="#b9a2ff"/>
+  <path d="M59 38l-8-7m18 7 8-7M57 70h14M58 78h12" fill="none" stroke="#3b3c70" stroke-width="3"/>
+</svg>
