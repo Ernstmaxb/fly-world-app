@@ -9,6 +9,5 @@ export default defineConfig({
     'curly': 'off',
     'unicorn/numeric-separators-style': 'off',
     'unicorn/prefer-number-properties': 'off',
-    'unicorn/prefer-structured-clone': 'off',
   },
 });

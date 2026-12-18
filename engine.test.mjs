@@ -24,7 +24,9 @@ test('practice improves held-out starts in the same arena and reduces collisions
   const a=new Arena(),q=new Learner(),baseline=evaluate(a,q);for(let i=0;i<600;i++)runEpisode(a,q,{seed:100+i});const after=evaluate(a,q);assert.ok(after.rate>=.6,JSON.stringify(after));assert.ok(after.rate>baseline.rate+.5);assert.ok(after.hits<baseline.hits*.15);assert.equal(q.episodes,600);
 });
 test('saved learning restores identical evaluation and rejects corrupt values',()=>{
-  const a=new Arena(),q=new Learner();for(let i=0;i<100;i++)runEpisode(a,q,{seed:100+i});const restored=new Learner(JSON.parse(JSON.stringify(q.serialize())));assert.deepEqual(evaluate(a,restored),evaluate(a,q));assert.equal(restored.episodes,100);assert.throws(()=>new Learner({version:1,episodes:0,q:[['0,0:0',[NaN,0,0,0]]]}));assert.throws(()=>new Learner({version:9}));
+  const a=new Arena(),q=new Learner();for(let i=0;i<100;i++)runEpisode(a,q,{seed:100+i});
+  const saved=JSON.stringify(q.serialize());
+  const restored=new Learner(JSON.parse(saved));assert.deepEqual(evaluate(a,restored),evaluate(a,q));assert.equal(restored.episodes,100);assert.throws(()=>new Learner({version:1,episodes:0,q:[['0,0:0',[NaN,0,0,0]]]}));assert.throws(()=>new Learner({version:9}));
 });
 test('the actual recurrent circuit responds to inputs and influences action selection',()=>{
   assert.equal(CIRCUIT.nodes.length,48);assert.equal(CIRCUIT.edges.length,307);const b=new Brain();const s={dx:.8,dz:-.5,blocked:[1,0,0,1],reward:0,distance:.5};for(let i=0;i<50;i++)b.step(s);assert.ok([...b.activity].every(v=>Number.isFinite(v)&&Math.abs(v)<=1));assert.ok(Math.max(...b.activity)-Math.min(...b.activity)>.3);
