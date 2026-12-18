@@ -69,12 +69,12 @@ async function train(){
   try{for(let batch=0;batch<10;batch++){for(let i=0;i<20;i++){
       // Show the real last training trial in the arena and brain panel.
       episode=new Episode(arena,agent,{seed:learningSeed++});while(!episode.done)episode.step();
-    }pose={x:episode.x-6,z:episode.z-6,yaw:[Math.PI,Math.PI/2,0,-Math.PI/2][episode.action]};target={...pose};from={...pose};$('train').textContent=`Training ${(batch+1)*20} / 200`;updateUI();await new Promise(r=>setTimeout(r,20));}
+    }pose={x:episode.x-6,z:episode.z-6,yaw:[Math.PI,Math.PI/2,0,-Math.PI/2][episode.action]};target={...pose};from={...pose};$('train').textContent=`Training ${(batch+1)*20} / 200`;updateUI();await new Promise(resolve=>{setTimeout(resolve,20);});}
     save();lastTest=null;$('trained').textContent='Retest';$('test-detail').textContent='Learning changed. Run a fresh controlled test.';notify('200 practice trials complete. Test Pip to measure its progress.');
   }finally{setBusy(false);playing=wasPlaying&&!document.hidden;$('train').textContent='Train 200 trials';begin();updateUI();}
 }
 async function test(){
-  if(busy)return;const wasPlaying=playing;playing=false;setBusy(true);$('evaluate').textContent='Testing…';await new Promise(r=>setTimeout(r,30));
+  if(busy)return;const wasPlaying=playing;playing=false;setBusy(true);$('evaluate').textContent='Testing…';await new Promise(resolve=>{setTimeout(resolve,30);});
   try{baseline=evaluate(arena,new Learner());lastTest=evaluate(arena,agent);$('baseline').textContent=`${Math.round(baseline.rate*100)}% found food`;$('trained').textContent=`${Math.round(lastTest.rate*100)}% found food`;$('test-detail').textContent=`Current: ${lastTest.wins}/40 finds · ${lastTest.hits.toFixed(1)} collisions/trial · ${lastTest.steps.toFixed(1)} steps/trial. Tests do not update learning.`;notify('Controlled test complete. Your learned values were unchanged.');}
   finally{setBusy(false);playing=wasPlaying&&!document.hidden;$('evaluate').textContent='Test without learning';updateUI();}
 }

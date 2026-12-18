@@ -7,7 +7,6 @@ export default defineConfig({
   ignorePatterns: [...cloudflare.ignorePatterns, 'dist/circuit-data.mjs'],
   rules: {
     'curly': 'off',
-    'no-promise-executor-return': 'off',
     'unicorn/catch-error-name': 'off',
     'unicorn/numeric-separators-style': 'off',
     'unicorn/prefer-number-properties': 'off',
