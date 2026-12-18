@@ -5,7 +5,7 @@ export const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]
 export const normalize = v => { const length=Math.hypot(...v)||1;return v.map(n=>n/length); };
 export function multiply(a,b) {
   const out=new Float32Array(16);
-  for(let col=0;col<4;col++)for(let row=0;row<4;row++)for(let k=0;k<4;k++)out[col*4+row]+=a[k*4+row]*b[col*4+k];
+  for(let col=0;col<4;col++){for(let row=0;row<4;row++){for(let k=0;k<4;k++){out[col*4+row]+=a[k*4+row]*b[col*4+k];}}}
   return out;
 }
 export function perspective(fov,aspect,near,far) {
@@ -18,10 +18,10 @@ export function lookAt(eye,target) {
 }
 export function projectPoint(point,matrix,width,height) {
   const p=[...point,1],q=[0,0,0,0];
-  for(let row=0;row<4;row++)for(let col=0;col<4;col++)q[row]+=matrix[col*4+row]*p[col];
-  if(q[3]<=0)return null;
+  for(let row=0;row<4;row++){for(let col=0;col<4;col++){q[row]+=matrix[col*4+row]*p[col];}}
+  if(q[3]<=0){return null;}
   const x=q[0]/q[3],y=q[1]/q[3],z=q[2]/q[3];
-  if(z < -1 || z>1 || Math.abs(x)>1.2 || Math.abs(y)>1.2)return null;
+  if(z < -1 || z>1 || Math.abs(x)>1.2 || Math.abs(y)>1.2){return null;}
   return {x:(x*.5+.5)*width,y:(.5-y*.5)*height};
 }
 
@@ -29,7 +29,7 @@ export class Geometry {
   constructor(){this.vertices=[];}
   triangle(a,b,c,color){
     const n=normalize(cross(vecSub(b,a),vecSub(c,a)));
-    for(const p of [a,b,c])this.vertices.push(...p,...n,...color);
+    for(const p of [a,b,c]){this.vertices.push(...p,...n,...color);}
   }
   box(x,y,z,w,h,d,color,yaw=0){
     const p=[];for(const [dx,dy,dz] of [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]){
@@ -39,10 +39,10 @@ export class Geometry {
   }
   ellipsoid(x,y,z,rx,ry,rz,color,segments=8,rings=5){
     const p=(a,b)=>[x+Math.cos(a)*Math.sin(b)*rx,y+Math.cos(b)*ry,z+Math.sin(a)*Math.sin(b)*rz];
-    for(let i=0;i<rings;i++)for(let j=0;j<segments;j++){
+    for(let i=0;i<rings;i++){for(let j=0;j<segments;j++){
       const a=j/segments*Math.PI*2,b=(j+1)/segments*Math.PI*2,c=i/rings*Math.PI,d=(i+1)/rings*Math.PI;
       this.triangle(p(a,c),p(b,c),p(b,d),color);this.triangle(p(a,c),p(b,d),p(a,d),color);
-    }
+    }}
   }
   wheel(x,y,z,angle){
     const sides=10, radius=.34,width=.25;

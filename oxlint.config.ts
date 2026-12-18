@@ -5,7 +5,4 @@ export default defineConfig({
   extends: [cloudflare],
   env: cloudflare.env,
   ignorePatterns: [...cloudflare.ignorePatterns, 'dist/circuit-data.mjs'],
-  rules: {
-    'curly': 'off',
-  },
 });

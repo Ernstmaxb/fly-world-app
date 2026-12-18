@@ -15,7 +15,7 @@ export function scene(arena,episode,pose,time){
     else{m.ellipsoid(x,.24,z,.46,.24,.46,C.leaf,7,3);m.ellipsoid(x-.08,.5,z,.24,.4,.22,color('#8aa598'),6,3);}
   }
   if(episode){
-    for(let i=0;i<episode.trail.length;i++){const p=episode.trail[i];if(i%2)continue;m.box(p.x-6,.022,p.z-6,.12,.02,.12,color(i>episode.trail.length-10?'#b497e0':'#66567b'));}
+    for(let i=0;i<episode.trail.length;i++){const p=episode.trail[i];if(i%2){continue;}m.box(p.x-6,.022,p.z-6,.12,.02,.12,color(i>episode.trail.length-10?'#b497e0':'#66567b'));}
     const f=episode.food,fx=f.x-6,fz=f.z-6;
     m.ellipsoid(fx,.025,fz,.52,.025,.52,color('#3c7164'),12,2);
     const pulse=.05*Math.sin(time*3);
@@ -39,22 +39,22 @@ export function scene(arena,episode,pose,time){
 export class WorldRenderer{
   constructor(canvas){
     this.canvas=canvas;const gl=this.gl=canvas.getContext('webgl',{antialias:true,alpha:false});
-    if(!gl)throw Error('This browser could not start 3D graphics. Try enabling WebGL or opening Fly World in a recent Safari or Chrome.');
-    const shader=(type,text)=>{const s=gl.createShader(type);gl.shaderSource(s,text);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};
+    if(!gl){throw Error('This browser could not start 3D graphics. Try enabling WebGL or opening Fly World in a recent Safari or Chrome.');}
+    const shader=(type,text)=>{const s=gl.createShader(type);gl.shaderSource(s,text);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){throw Error(gl.getShaderInfoLog(s));}return s;};
     const vs=shader(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec3 n;attribute vec3 c;uniform mat4 matrix;varying vec3 col;void main(){gl_Position=matrix*vec4(p,1.);float light=.52+.48*max(dot(normalize(n),normalize(vec3(-.6,1.,.5))),0.);col=c*light;}');
     const fs=shader(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 col;void main(){gl_FragColor=vec4(col,1.);}');
-    this.program=gl.createProgram();gl.attachShader(this.program,vs);gl.attachShader(this.program,fs);gl.linkProgram(this.program);if(!gl.getProgramParameter(this.program,gl.LINK_STATUS))throw Error('Could not link the 3D renderer.');
+    this.program=gl.createProgram();gl.attachShader(this.program,vs);gl.attachShader(this.program,fs);gl.linkProgram(this.program);if(!gl.getProgramParameter(this.program,gl.LINK_STATUS)){throw Error('Could not link the 3D renderer.');}
     this.buffer=gl.createBuffer();this.matrix=gl.getUniformLocation(this.program,'matrix');this.attributes=['p','n','c'].map(n=>gl.getAttribLocation(this.program,n));this.lost=false;
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.lost=true;canvas.dispatchEvent(new CustomEvent('graphicslost'));});
     canvas.addEventListener('webglcontextrestored',()=>location.reload());
   }
   render(arena,episode,pose,{time=0,angle=.68,view='orbit',zoom=1}={}){
-    const gl=this.gl;if(this.lost)return;
+    const gl=this.gl;if(this.lost){return;}
     const w=this.canvas.clientWidth,h=this.canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
     if(this.canvas.width!==Math.round(w*dpr)||this.canvas.height!==Math.round(h*dpr)){this.canvas.width=Math.round(w*dpr);this.canvas.height=Math.round(h*dpr);}
     const aspect=w/h,scale=zoom*Math.max(1,1/aspect);
     let eye=[Math.sin(angle)*18*scale,16*scale,Math.cos(angle)*18*scale],target=[0,0,0];
-    if(view==='top')eye=[.01,25*scale,.01];
+    if(view==='top'){eye=[.01,25*scale,.01];}
     if(view==='follow'){eye=[pose.x-Math.sin(pose.yaw)*6,6,pose.z-Math.cos(pose.yaw)*6];target=[pose.x,.3,pose.z];}
     const matrix=multiply(perspective(Math.PI/3.5,aspect,.1,120),lookAt(eye,target));
     gl.viewport(0,0,this.canvas.width,this.canvas.height);gl.clearColor(.061,.052,.095,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.useProgram(this.program);gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);

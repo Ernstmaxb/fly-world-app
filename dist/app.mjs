@@ -17,7 +17,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify({version:1,seed:aren
 function begin(){episode=new Episode(arena,agent,{seed:learningSeed++});const x=episode.x-6,z=episode.z-6;pose={x,z,yaw:0};from={...pose};target={...pose};accumulator=0;hold=0;}
 function step(){
   from={...pose};const result=episode.step();target={x:episode.x-6,z:episode.z-6,yaw:[Math.PI,Math.PI/2,0,-Math.PI/2][episode.action]};
-  while(target.yaw-from.yaw>Math.PI)target.yaw-=Math.PI*2;while(target.yaw-from.yaw< -Math.PI)target.yaw+=Math.PI*2;
+  while(target.yaw-from.yaw>Math.PI){target.yaw-=Math.PI*2;}while(target.yaw-from.yaw< -Math.PI){target.yaw+=Math.PI*2;}
   if(result?.done){hold=1.3;save();}return result;
 }
 
@@ -55,7 +55,7 @@ $('brain').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='Arrow
 
 function drawChart(){const {ctx:c,w,h}=setupCanvas($('chart')),left=31,right=w-8,top=10,bottom=h-23;c.font='10px ui-sans-serif, sans-serif';c.textAlign='right';
   for(const v of [0,.5,1]){const y=bottom-v*(bottom-top);c.strokeStyle='#393142';c.lineWidth=1;c.beginPath();c.moveTo(left,y);c.lineTo(right,y);c.stroke();c.fillStyle='#a99bb9';c.fillText(`${v*100}%`,left-7,y+3);}
-  const groups=[];for(let i=0;i<agent.history.length;i+=20){const chunk=agent.history.slice(i,i+20);if(chunk.length===20)groups.push({rate:chunk.filter(r=>r.success).length/20,trial:agent.episodes-agent.history.length+i+20});}
+  const groups=[];for(let i=0;i<agent.history.length;i+=20){const chunk=agent.history.slice(i,i+20);if(chunk.length===20){groups.push({rate:chunk.filter(r=>r.success).length/20,trial:agent.episodes-agent.history.length+i+20});}}
   if(!groups.length){c.fillStyle='#a99bb9';c.textAlign='center';c.fillText('Your first learning curve appears after 20 trials.',(left+right)/2,(top+bottom)/2);return;}
   const x=i=>left+8+i/Math.max(1,groups.length-1)*(right-left-16),y=v=>bottom-v*(bottom-top);
   c.beginPath();c.moveTo(x(0),bottom);groups.forEach((g,i)=>c.lineTo(x(i),y(g.rate)));c.lineTo(x(groups.length-1),bottom);c.closePath();const gradient=c.createLinearGradient(0,top,0,bottom);gradient.addColorStop(0,'#a78bcc50');gradient.addColorStop(1,'#a78bcc04');c.fillStyle=gradient;c.fill();
@@ -63,31 +63,31 @@ function drawChart(){const {ctx:c,w,h}=setupCanvas($('chart')),left=31,right=w-8
   c.fillStyle='#a99bb9';c.textAlign='left';c.fillText(`Trial ${groups[0].trial}`,left,bottom+17);c.textAlign='right';c.fillText(`Trial ${groups.at(-1).trial}`,right,bottom+17);
 }
 
-function setBusy(value){busy=value;for(const id of ['train','evaluate','reset','new-arena','play','speed'])$(id).disabled=value;}
+function setBusy(value){busy=value;for(const id of ['train','evaluate','reset','new-arena','play','speed']){$(id).disabled=value;}}
 async function train(){
-  if(busy)return;const wasPlaying=playing;playing=false;setBusy(true);
+  if(busy){return;}const wasPlaying=playing;playing=false;setBusy(true);
   try{for(let batch=0;batch<10;batch++){for(let i=0;i<20;i++){
       // Show the real last training trial in the arena and brain panel.
-      episode=new Episode(arena,agent,{seed:learningSeed++});while(!episode.done)episode.step();
+      episode=new Episode(arena,agent,{seed:learningSeed++});while(!episode.done){episode.step();}
     }pose={x:episode.x-6,z:episode.z-6,yaw:[Math.PI,Math.PI/2,0,-Math.PI/2][episode.action]};target={...pose};from={...pose};$('train').textContent=`Training ${(batch+1)*20} / 200`;updateUI();await new Promise(resolve=>{setTimeout(resolve,20);});}
     save();lastTest=null;$('trained').textContent='Retest';$('test-detail').textContent='Learning changed. Run a fresh controlled test.';notify('200 practice trials complete. Test Pip to measure its progress.');
   }finally{setBusy(false);playing=wasPlaying&&!document.hidden;$('train').textContent='Train 200 trials';begin();updateUI();}
 }
 async function test(){
-  if(busy)return;const wasPlaying=playing;playing=false;setBusy(true);$('evaluate').textContent='Testing…';await new Promise(resolve=>{setTimeout(resolve,30);});
+  if(busy){return;}const wasPlaying=playing;playing=false;setBusy(true);$('evaluate').textContent='Testing…';await new Promise(resolve=>{setTimeout(resolve,30);});
   try{baseline=evaluate(arena,new Learner());lastTest=evaluate(arena,agent);$('baseline').textContent=`${Math.round(baseline.rate*100)}% found food`;$('trained').textContent=`${Math.round(lastTest.rate*100)}% found food`;$('test-detail').textContent=`Current: ${lastTest.wins}/40 finds · ${lastTest.hits.toFixed(1)} collisions/trial · ${lastTest.steps.toFixed(1)} steps/trial. Tests do not update learning.`;notify('Controlled test complete. Your learned values were unchanged.');}
   finally{setBusy(false);playing=wasPlaying&&!document.hidden;$('evaluate').textContent='Test without learning';updateUI();}
 }
 
 $('play').onclick=()=>{playing=!playing;updateUI();};$('train').onclick=train;$('evaluate').onclick=test;
-function reset(newLayout=false){if(busy)return;arena=new Arena(newLayout?(arena.seed+1)%1e9:arena.seed);agent=new Learner();learningSeed=100;baseline=null;lastTest=null;$('baseline').textContent='—';$('trained').textContent='—';$('test-detail').textContent='Press “Test without learning” to compare.';begin();save();updateUI();notify(newLayout?'New arena created. Learning starts fresh for this layout.':'Learning reset. Pip is starting fresh in this arena.');}
+function reset(newLayout=false){if(busy){return;}arena=new Arena(newLayout?(arena.seed+1)%1e9:arena.seed);agent=new Learner();learningSeed=100;baseline=null;lastTest=null;$('baseline').textContent='—';$('trained').textContent='—';$('test-detail').textContent='Press “Test without learning” to compare.';begin();save();updateUI();notify(newLayout?'New arena created. Learning starts fresh for this layout.':'Learning reset. Pip is starting fresh in this arena.');}
 $('reset').onclick=()=>reset();$('new-arena').onclick=()=>reset(true);
 $('view').onchange=e=>view=e.target.value;$('rotate').onclick=()=>{view='orbit';$('view').value='orbit';angle+=Math.PI/4;};
-$('about').onclick=()=>$('guide').showModal();$('close-guide').onclick=()=>$('guide').close();$('guide').onclick=e=>{if(e.target===$('guide')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}};
+$('about').onclick=()=>$('guide').showModal();$('close-guide').onclick=()=>$('guide').close();$('guide').onclick=e=>{if(e.target===$('guide')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){e.target.close();}}};
 let dragging=false,dragX=0;
-$('world').addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&view!=='orbit')return;dragging=true;dragX=e.clientX;$('world').setPointerCapture(e.pointerId);});
+$('world').addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&view!=='orbit'){return;}dragging=true;dragX=e.clientX;$('world').setPointerCapture(e.pointerId);});
 $('world').addEventListener('pointermove',e=>{if(dragging){angle-=(e.clientX-dragX)*.009;dragX=e.clientX;view='orbit';$('view').value='orbit';}});
-for(const type of ['pointerup','pointercancel'])$('world').addEventListener(type,()=>dragging=false);
+for(const type of ['pointerup','pointercancel']){$('world').addEventListener(type,()=>dragging=false);}
 $('world').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();angle+=(e.key==='ArrowLeft'?-1:1)*.15;view='orbit';$('view').value='orbit';}if(e.code==='Space'){e.preventDefault();if(!busy){playing=!playing;updateUI();}}});
 $('world').addEventListener('graphicslost',()=>{playing=false;$('graphics-error').hidden=false;$('graphics-error').textContent='3D graphics were interrupted. Learning is saved; reload to restore the view.';updateUI();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){playing=false;save();updateUI();}});
@@ -97,7 +97,7 @@ function label(id,p){const el=$(id);if(!p){el.style.opacity=0;return;}el.style.o
 function frame(stamp){
   const dt=Math.min(.05,(stamp-(last||stamp))/1000);last=stamp;
   if(playing&&!busy&&!document.hidden){const delta=dt*Number($('speed').value);simTime+=delta;
-    if(episode.done){const t=clamp(accumulator/.26,0,1);pose={x:from.x+(target.x-from.x)*t,z:from.z+(target.z-from.z)*t,yaw:target.yaw};accumulator+=delta;hold-=delta;if(hold<=0)begin();}
+    if(episode.done){const t=clamp(accumulator/.26,0,1);pose={x:from.x+(target.x-from.x)*t,z:from.z+(target.z-from.z)*t,yaw:target.yaw};accumulator+=delta;hold-=delta;if(hold<=0){begin();}}
     else{accumulator+=delta;if(accumulator>=.26){pose={...target};step();accumulator=0;}const t=reduced?1:clamp(accumulator/.26,0,1);pose={x:from.x+(target.x-from.x)*t,z:from.z+(target.z-from.z)*t,yaw:from.yaw+(target.yaw-from.yaw)*t};}
   }
   try{const labels=renderer?.render(arena,episode,pose,{time:simTime,angle,view,zoom});if(labels){label('fly-label',labels.fly);label('food-label',labels.food);}}catch(error){playing=false;$('graphics-error').hidden=false;$('graphics-error').textContent=error.message;renderer=null;}
