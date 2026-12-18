@@ -1,8 +1,8 @@
-import {Arena,Learner,Episode,ACTIONS,evaluate,runEpisode,clamp} from './engine.mjs';
+import {Arena,Learner,Episode,ACTIONS,evaluate,clamp} from './engine.mjs';
 import {WorldRenderer} from './renderer.mjs';
 import {CIRCUIT} from './circuit-data.mjs';
 const $=id=>document.getElementById(id),KEY='fly-world-learning-v1';
-let arena,agent,episode,renderer,playing=true,busy=false,learningSeed=100,angle=.68,view='orbit',zoom=1,selectedNeuron=null,saveFailed=false,noticeTimer;
+let arena,agent,episode,renderer,playing=true,busy=false,learningSeed=100,angle=.68,view='orbit',zoom=1,selectedNeuron=null,noticeTimer;
 let pose={x:0,z:0,yaw:0},from={...pose},target={...pose},accumulator=0,hold=0,simTime=0,last=0,uiTime=0,baseline=null,lastTest=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -12,7 +12,7 @@ function load(){
   catch{notify('Saved learning could not be read. Starting a fresh experiment.');}
   arena=new Arena(42);agent=new Learner();
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify({version:1,seed:arena.seed,agent:agent.serialize()}));saveFailed=false;$('save-status').textContent='Learning saved on this browser.';}catch{saveFailed=true;$('save-status').textContent='Browser storage unavailable. Learning lasts for this session.';}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({version:1,seed:arena.seed,agent:agent.serialize()}));$('save-status').textContent='Learning saved on this browser.';}catch{$('save-status').textContent='Browser storage unavailable. Learning lasts for this session.';}}
 function begin(){episode=new Episode(arena,agent,{seed:learningSeed++});const x=episode.x-6,z=episode.z-6;pose={x,z,yaw:0};from={...pose};target={...pose};accumulator=0;hold=0;}
 function step(){
   from={...pose};const result=episode.step();target={x:episode.x-6,z:episode.z-6,yaw:[Math.PI,Math.PI/2,0,-Math.PI/2][episode.action]};
@@ -20,7 +20,7 @@ function step(){
   if(result?.done){hold=1.3;save();}return result;
 }
 
-for(const [i,a] of ACTIONS.entries()){
+for(const a of ACTIONS){
   const direction=document.createElement('span');direction.textContent=a.name[0];direction.title=a.name;$('directions').append(direction);
   const row=document.createElement('div');row.className='action-row';row.innerHTML=`<span>${a.name}</span><div class="action-track"><div class="action-bar"></div></div><output>0.0</output>`;$('actions').append(row);
 }

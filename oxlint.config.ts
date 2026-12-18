@@ -8,7 +8,6 @@ export default defineConfig({
   rules: {
     'curly': 'off',
     'no-promise-executor-return': 'off',
-    'no-unused-vars': 'off',
     'prefer-const': 'off',
     'unicorn/catch-error-name': 'off',
     'unicorn/numeric-separators-style': 'off',

@@ -24,7 +24,6 @@ export function projectPoint(point,matrix,width,height) {
   if(z < -1 || z>1 || Math.abs(x)>1.2 || Math.abs(y)>1.2)return null;
   return {x:(x*.5+.5)*width,y:(.5-y*.5)*height};
 }
-function rgb(hex) { return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255); }
 
 export class Geometry {
   constructor(){this.vertices=[];}
