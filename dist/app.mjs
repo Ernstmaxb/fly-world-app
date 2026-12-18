@@ -2,7 +2,8 @@ import {Arena,Learner,Episode,ACTIONS,evaluate,clamp} from './engine.mjs';
 import {WorldRenderer} from './renderer.mjs';
 import {CIRCUIT} from './circuit-data.mjs';
 const $=id=>document.getElementById(id),KEY='fly-world-learning-v1';
-let arena,agent,episode,renderer,playing=true,busy=false,learningSeed=100,angle=.68,view='orbit',zoom=1,selectedNeuron=null,noticeTimer;
+let arena,agent,episode,renderer,playing=true,busy=false,learningSeed=100,angle=.68,view='orbit',selectedNeuron=null,noticeTimer;
+const zoom=1;
 let pose={x:0,z:0,yaw:0},from={...pose},target={...pose},accumulator=0,hold=0,simTime=0,last=0,uiTime=0,baseline=null,lastTest=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
