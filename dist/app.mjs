@@ -100,9 +100,9 @@ function frame(stamp){
     if(episode.done){const t=clamp(accumulator/.26,0,1);pose={x:from.x+(target.x-from.x)*t,z:from.z+(target.z-from.z)*t,yaw:target.yaw};accumulator+=delta;hold-=delta;if(hold<=0)begin();}
     else{accumulator+=delta;if(accumulator>=.26){pose={...target};step();accumulator=0;}const t=reduced?1:clamp(accumulator/.26,0,1);pose={x:from.x+(target.x-from.x)*t,z:from.z+(target.z-from.z)*t,yaw:from.yaw+(target.yaw-from.yaw)*t};}
   }
-  try{const labels=renderer?.render(arena,episode,pose,{time:simTime,angle,view,zoom});if(labels){label('fly-label',labels.fly);label('food-label',labels.food);}}catch(e){playing=false;$('graphics-error').hidden=false;$('graphics-error').textContent=e.message;renderer=null;}
+  try{const labels=renderer?.render(arena,episode,pose,{time:simTime,angle,view,zoom});if(labels){label('fly-label',labels.fly);label('food-label',labels.food);}}catch(error){playing=false;$('graphics-error').hidden=false;$('graphics-error').textContent=error.message;renderer=null;}
   drawBrain();uiTime+=dt;if(uiTime>.15){updateUI();uiTime=0;}
   requestAnimationFrame(frame);
 }
-load();begin();try{renderer=new WorldRenderer($('world'));}catch(e){playing=false;$('graphics-error').hidden=false;$('graphics-error').textContent=e.message;}
+load();begin();try{renderer=new WorldRenderer($('world'));}catch(error){playing=false;$('graphics-error').hidden=false;$('graphics-error').textContent=error.message;}
 updateUI();requestAnimationFrame(frame);
