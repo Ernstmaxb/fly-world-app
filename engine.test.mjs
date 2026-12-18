@@ -39,5 +39,5 @@ test('a fresh learner clears experience, Q-values, and exploration decay',()=>{
   const q=new Learner();q.episodes=1000;q.q.set('1,1:0',[1,2,3,4]);assert.ok(q.epsilon()<.1);const fresh=new Learner();assert.equal(fresh.q.size,0);assert.equal(fresh.episodes,0);assert.equal(fresh.epsilon(),.55);
 });
 test('3D scene produces finite triangles for the arena, food, and fly',()=>{
-  const a=new Arena(),e=new Episode(a,new Learner());const vertices=scene(a,e,{x:e.x-6,z:e.z-6,yaw:1},2);assert.equal(vertices.length%27,0);assert.ok(vertices.length>10000);assert.ok(vertices.every(Number.isFinite));
+  const a=new Arena(),e=new Episode(a,new Learner());const vertices=scene(a,e,{x:e.x-6,z:e.z-6,yaw:1},2);assert.equal(vertices.length%27,0);assert.ok(vertices.length>10_000);assert.ok(vertices.every(Number.isFinite));
 });

@@ -4,7 +4,7 @@ export const SIZE=13, LIMIT=90;
 export const ACTIONS=[{name:'North',dx:0,dz:-1},{name:'East',dx:1,dz:0},{name:'South',dx:0,dz:1},{name:'West',dx:-1,dz:0}];
 export const GOALS=[{x:2,z:2},{x:10,z:10},{x:2,z:10},{x:10,z:2}];
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-export function random(seed=1){return ()=>{let t=seed+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};}
+export function random(seed=1){return ()=>{let t=seed+=0x6D_2B_79_F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4_294_967_296;};}
 const cell=(x,z)=>`${x},${z}`;
 
 export class Arena{
