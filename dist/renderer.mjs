@@ -1,6 +1,6 @@
 import {Geometry,multiply,perspective,lookAt,projectPoint} from './geometry.mjs';
 import {SIZE} from './engine.mjs';
-const color=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+const color=hex=>[1,3,5].map(i=>Number.parseInt(hex.slice(i,i+2),16)/255);
 const C={floor:color('#29253e'),grid:color('#39354e'),rail:color('#73608e'),light:color('#aa8cd7'),rock:color('#796b9d'),coral:color('#d89480'),leaf:color('#638b84'),mint:color('#91efc5'),fly:color('#251f35'),eye:color('#f2b274'),wing:color('#cfbce7')};
 export function scene(arena,episode,pose,time){
   const m=new Geometry(),half=SIZE/2;

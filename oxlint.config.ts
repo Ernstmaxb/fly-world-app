@@ -8,6 +8,5 @@ export default defineConfig({
   rules: {
     'curly': 'off',
     'unicorn/numeric-separators-style': 'off',
-    'unicorn/prefer-number-properties': 'off',
   },
 });
