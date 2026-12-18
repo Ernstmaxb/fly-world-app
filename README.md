@@ -170,3 +170,16 @@ keeps the normal experiment untouched.
 .venv/bin/python -m unittest -v test_native_model
 .venv/bin/python check_desktop.py
 ```
+
+### Web prototype checks
+
+The earlier web prototype keeps its source in `dist/`. With Node.js 22.18+
+on the 22.x line or Node.js 24+, run these commands from `fly-world` to
+check the JavaScript modules and run the simulation tests. Oxlint skips the
+FlyWire data in `dist/circuit-data.mjs`. The Mac app runs without Node.js.
+
+```sh
+npm ci
+npm run lint
+npm test
+```
