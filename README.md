@@ -1,5 +1,7 @@
 # Fly World for Mac · 3D flight
 
+Before I start this, this project was in fact coded by Claude Code. 
+
 Double-click **Fly World.app** beside the `fly-world` folder. Keep the two
 together. The app launches this folder's Python environment in a native Qt
 window. It runs locally and uses OpenGL for the arena. No server, webcam,
