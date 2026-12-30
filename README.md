@@ -1,6 +1,6 @@
 # Fly World for Mac · 3D flight
 
-I must warn you: this project was in fact coded by Codex but uploaded by Claude Code. 
+I must warn you: this project was in fact coded by Codex
 
 Double-click **Fly World.app** beside the `fly-world` folder. Keep the two
 together. The app launches this folder's Python environment in a native Qt
