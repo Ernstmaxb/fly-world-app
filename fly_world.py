@@ -2,7 +2,6 @@
 """Launch Fly World's native Python/Qt desktop window."""
 import argparse
 import os
-import stat
 import sys
 from pathlib import Path
 
@@ -11,17 +10,30 @@ ROOT = Path(__file__).resolve().parent
 
 
 def prepare_qt():
-    """Make Qt's plugins discoverable in this project's hidden macOS venv."""
+    """Let Qt find its plugins when macOS hides the files inside .venv.
+
+    Qt skips hidden files. On some Macs the files in .venv are marked hidden
+    again moments after the mark is removed, so give Qt visible links instead.
+    """
     if sys.platform != "darwin" or Path(sys.prefix).resolve() != ROOT / ".venv":
         return
-    from PySide6.QtCore import QLibraryInfo
-    plugins = Path(QLibraryInfo.path(QLibraryInfo.LibraryPath.PluginsPath))
-    if not plugins.resolve().is_relative_to(ROOT / ".venv"):
+    from PySide6.QtCore import QCoreApplication, QLibraryInfo
+    plugins = Path(QLibraryInfo.path(QLibraryInfo.LibraryPath.PluginsPath)).resolve()
+    if not plugins.is_relative_to(ROOT / ".venv"):
         return
-    for plugin in (plugins, *plugins.rglob("*")):
-        flags = plugin.lstat().st_flags
-        if flags & stat.UF_HIDDEN and not plugin.is_symlink():
-            os.chflags(plugin, flags & ~stat.UF_HIDDEN)
+    links = ROOT / "local" / "qt-plugins"
+    wanted = {links / plugin.relative_to(plugins): plugin for plugin in plugins.rglob("*.dylib")}
+    if links.is_dir():
+        for link in links.rglob("*.dylib"):
+            if link.is_symlink() and link not in wanted:
+                link.unlink(missing_ok=True)
+    for link, plugin in wanted.items():
+        if link.is_symlink() and link.readlink() == plugin:
+            continue
+        link.parent.mkdir(parents=True, exist_ok=True)
+        link.unlink(missing_ok=True)
+        link.symlink_to(plugin)
+    QCoreApplication.setLibraryPaths([str(links)])
 
 
 def main():
