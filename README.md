@@ -140,6 +140,22 @@ resetting or start a separate one from this folder.
 .venv/bin/python fly_world.py --paused --state-path local/second-arena.json
 ```
 
+## Data credit and licences
+
+The fly brain data comes from the [FlyWire Whole-brain Connectome Connectivity
+Data](https://doi.org/10.5281/zenodo.10676866) (version 783) by the FlyWire
+Consortium, shared under the [Creative Commons Attribution 4.0 licence
+(CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
+The data here has been changed from the original. `native/circuit.json` and
+`dist/circuit-data.mjs` hold a small selection of 48 neurons with their
+connections turned into weights. `native/atlas.npz` and the brain map picture
+show synapse positions flattened into a 2D map. The FlyWire Consortium does not
+endorse this project.
+
+The code is under the MIT licence in `LICENSE`. That licence does not cover the
+FlyWire data.
+
 ## Source and verification
 
 - `fly_world.py` starts Qt and opens the main window.
