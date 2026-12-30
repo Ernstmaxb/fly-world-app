@@ -2,8 +2,10 @@
 
 I must warn you: this project was in fact coded by Codex
 
-Double-click **Fly World.app** beside the `fly-world` folder. Keep the two
-together. The app launches this folder's Python environment in a native Qt
+First, set it up once by following [Source and verification](#source-and-verification).
+That creates **Fly World.app** beside the project folder. Double-click it to
+start, and keep the two together. If you rename the folder, run
+`build_launcher.py` again. The app launches this folder's Python environment in a native Qt
 window. It runs locally and uses OpenGL for the arena. No server, webcam,
 microphone, account or network connection is needed.
 
@@ -171,8 +173,8 @@ FlyWire data.
 - `build_launcher.py` recreates the Mac launcher and icon alongside this folder.
 - `dist/` and `engine.test.mjs` belong to an earlier web prototype. The Python app runs independently of them.
 
-The environment is already installed on this Mac. To rebuild it from the
-`fly-world` directory with Python 3.12 and regenerate the launcher, run
+To set up the environment and create the launcher, open Terminal in the
+project folder. With Python 3.12 installed, run
 
 ```sh
 python3.12 -m venv .venv

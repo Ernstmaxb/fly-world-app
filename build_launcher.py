@@ -1,6 +1,7 @@
 """Rebuild the Finder launcher next to this project's directory on macOS."""
 import plistlib
 from pathlib import Path
+import shlex
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -50,10 +51,11 @@ def build():
         "NSHighResolutionCapable": True,
         "LSMultipleInstancesProhibited": True,
     }))
-    executable.write_text('''#!/bin/zsh -f
-project="${0:A:h:h:h:h}/fly-world"
+    # Use this folder's real name, so a renamed or cloned copy still starts.
+    project = f'project="${{0:A:h:h:h:h}}"/{shlex.quote(ROOT.name)}\n'
+    executable.write_text('#!/bin/zsh -f\n' + project + '''\
 if [[ ! -x "$project/.venv/bin/python" || ! -f "$project/fly_world.py" ]]; then
-    /usr/bin/osascript -e 'display alert "Fly World could not start" message "Keep Fly World.app beside the fly-world folder. See README.md in that folder to restore the Python environment."'
+    /usr/bin/osascript -e 'display alert "Fly World could not start" message "Keep Fly World.app beside its project folder. If you renamed that folder, run build_launcher.py again. See README.md there to restore the Python environment."'
     exit 1
 fi
 cd "$project" || exit 1
