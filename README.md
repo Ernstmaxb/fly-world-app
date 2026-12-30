@@ -1,6 +1,6 @@
 # Fly World for Mac · 3D flight
 
-Before I start this, this project was in fact coded by Claude Code. 
+I must warn you, this project was in fact coded by Codex. 
 
 Double-click **Fly World.app** beside the `fly-world` folder. Keep the two
 together. The app launches this folder's Python environment in a native Qt
@@ -29,20 +29,20 @@ available. Run one copy per saved experiment.
    Return to **Learn** to continue practice. Changing wind preserves its
    learning, so a change of weather can require more practice.
 
-**Overhead** shows the map from above. **Orbit** gives a wider angled view.
+**Overhead** shows the map from above. **Orbit** gives a wider-angled view.
 Drag to orbit, scroll to zoom, and double-click to reset the camera. The fly's
 flight path is lavender. Dashed rays show how far it is from an obstacle.
 Tracking boxes and sensors use the simulated positions. A pillar that
 hides the fly or food temporarily fades from view but still blocks movement.
 
-**Learning progress** summarizes the most recent 20 practice flights and
+**Learning progress** summarises the most recent 20 practice flights and
 plots groups of up to 20 across the last 400. **Flight history** shows moves,
 bumps and gusts. **How it works** explains the display inside the app.
 
 ## Explore the brain
 
 Select **Explore map** to enlarge the fly brain. Hover over regions, click a
-signal or use the arrow keys to select a cell. In the history chart each row
+signal or use the arrow keys to select a cell. In the history chart, each row
 is a cell. Click a row to inspect it. The newest move appears on the right.
 
 - The backdrop is a 2D projection of 130,054,535 presynaptic records in the
